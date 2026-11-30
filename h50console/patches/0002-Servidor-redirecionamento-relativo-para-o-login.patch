@@ -1,7 +1,7 @@
-From cb82d1579eb2b73899d7056964183a3471ae0b88 Mon Sep 17 00:00:00 2001
+From 61afb9503e603720aa60f542d63c8ac81696fe02 Mon Sep 17 00:00:00 2001
 From: Diogo Caseca <diogofcaseca@gmail.com>
 Date: Thu, 22 Oct 2026 22:30:47 -0300
-Subject: [PATCH 2/5] Servidor: redirecionamento relativo para o login
+Subject: [PATCH 2/6] Servidor: redirecionamento relativo para o login
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

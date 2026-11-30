@@ -1,7 +1,7 @@
-From 3f63a22961ec0b430bccf1f327f6d5fdbb90e1bd Mon Sep 17 00:00:00 2001
+From 19182f99b7f8716632021696025ee1d813e88dbb Mon Sep 17 00:00:00 2001
 From: Diogo Caseca <diogofcaseca@gmail.com>
 Date: Thu, 22 Oct 2026 22:32:53 -0300
-Subject: [PATCH 3/5] Modo Ingress do Home Assistant (opt-in: H50_INGRESS=true)
+Subject: [PATCH 3/6] Modo Ingress do Home Assistant (opt-in: H50_INGRESS=true)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -102,7 +102,7 @@ index e441fa4..33839f9 100644
          )
  
 diff --git a/h50console/static/app.js b/h50console/static/app.js
-index 154f133..674cda9 100644
+index 3f6858d..604f115 100644
 --- a/h50console/static/app.js
 +++ b/h50console/static/app.js
 @@ -876,6 +876,7 @@

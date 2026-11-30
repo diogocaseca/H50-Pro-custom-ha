@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.10
+
+- Limpeza personalizada por zonas: embaixo do nome aparece só a quantidade de zonas ("1 zona"), sem o "aprendida(s) do
+  app". Enquanto as zonas não forem aprendidas, continua o aviso para rodar a rotina uma vez pelo app Xiaomi Home.
+
 ## 0.5.9
 
 - **Temporário:** botão **Baixar log das limpezas** em Diagnóstico (só administrador). Gera um arquivo com as limpezas
