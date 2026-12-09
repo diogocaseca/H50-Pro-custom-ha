@@ -49,6 +49,11 @@ rotinas com modos diferentes por cômodo (que o painel ainda não roda). Só lê
 ao robô. O arquivo traz nomes de cômodos e rotinas e os comandos enviados, mas nenhuma senha nem dado da conta Xiaomi.
 Sai numa próxima versão.
 
+**Temporário:** em **Diagnóstico → Teste: partida nativa da rotina**, o administrador escolhe uma rotina e o que mandar
+(o id ou a posição dela na lista) e o painel pede ao robô, pela ação 2/42, que inicie a rotina sozinho, como o app
+Xiaomi Home. **O robô sai da base.** Depois o painel acompanha por 1 minuto e diz se ele iniciou a rotina escolhida,
+outra rotina ou nada. Não grava nada no robô. Sai depois do teste.
+
 ## Opções
 
 | Opção | Padrão | O que faz |

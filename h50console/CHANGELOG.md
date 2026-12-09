@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.11
+
+- **Temporário:** teste da **partida nativa** de uma limpeza personalizada em Diagnóstico (só administrador). Manda o
+  robô iniciar a rotina sozinho (ação 2/42), como o app Xiaomi Home faz, e mostra por 1 minuto se ele iniciou a rotina
+  escolhida. O robô sai da base; nada é gravado nele. Sai depois do teste.
+
 ## 0.5.10
 
 - Limpeza personalizada por zonas: embaixo do nome aparece só a quantidade de zonas ("1 zona"), sem o "aprendida(s) do
