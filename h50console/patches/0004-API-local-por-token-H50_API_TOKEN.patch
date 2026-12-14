@@ -1,7 +1,7 @@
-From 36ba3420e856e4d609357c3e2cbb39d05f8ff69e Mon Sep 17 00:00:00 2001
+From b1dff62f65ec90dcc0a16f3068325b270d452bd8 Mon Sep 17 00:00:00 2001
 From: Diogo Caseca <diogofcaseca@gmail.com>
 Date: Thu, 22 Oct 2026 23:39:06 -0300
-Subject: [PATCH 4/6] API local por token (H50_API_TOKEN)
+Subject: [PATCH 4/7] API local por token (H50_API_TOKEN)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -71,10 +71,10 @@ index 33839f9..1fd1e19 100644
          )
  
 diff --git a/h50console/web.py b/h50console/web.py
-index 23399ee..5451d86 100644
+index e90b5cb..621e9e5 100644
 --- a/h50console/web.py
 +++ b/h50console/web.py
-@@ -720,12 +720,15 @@ CSP = ("default-src 'self'; img-src 'self' data: https://*.xiaomi.com; style-src
+@@ -729,12 +729,15 @@ CSP = ("default-src 'self'; img-src 'self' data: https://*.xiaomi.com; style-src
  # Ingress do Home Assistant: o Supervisor repassa os pedidos (já autenticados pelo HA) sempre deste IP, e o painel abre
  # num iframe da mesma origem do HA. Só as respostas a ele mudam o enquadramento.
  INGRESS_GATEWAY = "172.30.32.2"
@@ -91,7 +91,7 @@ index 23399ee..5451d86 100644
      streams = {"n": 0}
      streams_lock = threading.Lock()
      class Handler(BaseHTTPRequestHandler):
-@@ -823,8 +826,14 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
+@@ -832,8 +835,14 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
                  return None, "JSON inválido"
  
          # -- autenticação ----------------------------------------------------------------------------
@@ -107,7 +107,7 @@ index 23399ee..5451d86 100644
                  return "admin"
              return auth.role_of(auth.token_from_cookie_header(self.headers.get("Cookie")))
  
-@@ -1025,10 +1034,12 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
+@@ -1034,10 +1043,12 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
  
  def make_server(hub, host: str = "127.0.0.1", port: int = 8050, auth=None, trust_proxy: bool = False,
                  cookie_secure: bool = False, extra_hosts=(), metrics_token: str = "", ingress: bool = False,

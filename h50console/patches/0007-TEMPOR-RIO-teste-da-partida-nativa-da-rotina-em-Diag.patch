@@ -1,8 +1,8 @@
-From 2de02ee065eb703b91d436a2106c8d030cd3d8ff Mon Sep 17 00:00:00 2001
+From 444350826eda33d02501b75854cbbd9ae4324cc0 Mon Sep 17 00:00:00 2001
 From: Diogo Caseca <diogofcaseca@gmail.com>
 Date: Wed, 9 Dec 2026 10:38:50 -0300
-Subject: [PATCH] =?UTF-8?q?TEMPOR=C3=81RIO:=20teste=20da=20partida=20nativ?=
- =?UTF-8?q?a=20da=20rotina=20em=20Diagn=C3=B3stico?=
+Subject: [PATCH 7/7] =?UTF-8?q?TEMPOR=C3=81RIO:=20teste=20da=20partida=20n?=
+ =?UTF-8?q?ativa=20da=20rotina=20em=20Diagn=C3=B3stico?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -65,7 +65,7 @@ index 0000000..7d1a131
 +    return {"status": st, "status_label": catalog.label("2/2", st) if st is not None else None,
 +            "sweep_type": stype, "sweep_type_label": catalog.label("2/5", stype) if stype else None,
 +            "running": {"id": running["id"], "name": running["name"], "params": running["params"],
-+                       "areas": running["zones"]} if running else None}
++                       "areas": running["rooms"] or running["zones"]} if running else None}
 diff --git a/h50console/static/index.html b/h50console/static/index.html
 index 99a2f4d..fb77992 100644
 --- a/h50console/static/index.html
@@ -154,15 +154,15 @@ index 25127d8..d9f7da6 100644
 +  };
  })();
 diff --git a/h50console/web.py b/h50console/web.py
-index 634a0a3..46dbc20 100644
+index fc2d5e2..bbf93cc 100644
 --- a/h50console/web.py
 +++ b/h50console/web.py
 @@ -20,7 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
  from pathlib import Path
  from urllib.parse import parse_qs, quote, urlparse
  
--from . import catalog, dash, decoders, routine_log, zones
-+from . import catalog, dash, decoders, native_test, routine_log, zones
+-from . import catalog, dash, decoders, modes, routine_log, zones
++from . import catalog, dash, decoders, modes, native_test, routine_log, zones
  from .auth import AuthError, is_loopback
  from .gateway import CommandBlocked, Gateway
  from .miio import MiioError
@@ -175,7 +175,7 @@ index 634a0a3..46dbc20 100644
              ("GET", r"/api/lab/props", self.lab_props),
              ("POST", r"/api/lab/read", self.lab_read),
              ("GET", r"/api/lab/changes", self.lab_changes),
-@@ -352,6 +354,22 @@ class App:
+@@ -361,6 +363,22 @@ class App:
              raise ApiError(400, str(e)) from None
          return Raw(data, "application/json; charset=utf-8", name)
  

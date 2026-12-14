@@ -180,6 +180,7 @@ comandos da aba **Diagnóstico**.
 | Aspirador (`vacuum`) | Estado (limpando, na base, pausado, voltando, parado, erro), iniciar/continuar, pausar, parar, voltar à base, localizar, limpeza pontual, potência de sucção e limpeza por cômodo |
 | Bateria, Status, Progresso da limpeza, Área limpa, Tempo de limpeza, Progresso da secagem, Secagem restante, Falha | Sensores. Progresso da secagem: % da secagem dos mops na base, informada pelo robô (na falta dela, calculada pela duração da secagem, 2 h/3 h/4 h, e pelos minutos restantes); Secagem restante: minutos que faltam (os dois ficam em 0 quando não está secando) |
 | Carregando, Tanque de água suja cheio, Tanque de água limpa vazio | Sensores binários |
+| Modos em uso | Sensor com os modos da limpeza em andamento (ex.: "Aspirando · Sucção: Intenso"); "Sem limpeza" fora dela. Numa limpeza personalizada, são os modos da **etapa atual** da rotina; nas outras, as configurações gerais do robô. Atributos: `origem`, `rotina`, `comodos`, `zonas`, `tipo`, `succao`, `agua`, `passadas`, `rota` |
 | Limpeza em andamento | Sensor binário: **ligado** do início ao fim da limpeza, inclusive pausas e idas à base no meio dela (lavar o mop, recarregar para continuar); **desliga** quando o robô chega à base no fim (enquanto ele volta, continua ligado), ou ao parar |
 | Secagem em andamento | Sensor binário: **ligado** enquanto a base seca os mops; **desliga** quando a secagem termina, é parada ou é interrompida por uma limpeza |
 | Conectado pela rede local | Diagnóstico: se o painel está conseguindo falar com o robô |

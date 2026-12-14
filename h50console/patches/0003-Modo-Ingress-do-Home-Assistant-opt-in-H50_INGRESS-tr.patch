@@ -1,7 +1,7 @@
-From 19182f99b7f8716632021696025ee1d813e88dbb Mon Sep 17 00:00:00 2001
+From 40fb6255509dccd1989d95e61d18c1a5253e9416 Mon Sep 17 00:00:00 2001
 From: Diogo Caseca <diogofcaseca@gmail.com>
 Date: Thu, 22 Oct 2026 22:32:53 -0300
-Subject: [PATCH 3/6] Modo Ingress do Home Assistant (opt-in: H50_INGRESS=true)
+Subject: [PATCH 3/7] Modo Ingress do Home Assistant (opt-in: H50_INGRESS=true)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -102,10 +102,10 @@ index e441fa4..33839f9 100644
          )
  
 diff --git a/h50console/static/app.js b/h50console/static/app.js
-index 3f6858d..604f115 100644
+index 417f65f..7233c96 100644
 --- a/h50console/static/app.js
 +++ b/h50console/static/app.js
-@@ -876,6 +876,7 @@
+@@ -883,6 +883,7 @@
          confirm: async () => { await api("POST", "/api/auth/password", { current: cur.value, new: nw.value }); toast("Senha alterada"); },
        });
      };
@@ -114,19 +114,19 @@ index 3f6858d..604f115 100644
      $("#sec-all").onclick = () => confirmAction("Sair de todos os aparelhos? Este também continua conectado.",
        () => run("Sair de todos", () => api("POST", "/api/auth/revoke", {})));
 diff --git a/h50console/web.py b/h50console/web.py
-index 541ce44..23399ee 100644
+index 52eec8a..e90b5cb 100644
 --- a/h50console/web.py
 +++ b/h50console/web.py
 @@ -21,7 +21,7 @@ from pathlib import Path
  from urllib.parse import parse_qs, quote, urlparse
  
- from . import catalog, dash, decoders, zones
+ from . import catalog, dash, decoders, modes, zones
 -from .auth import AuthError
 +from .auth import AuthError, is_loopback
  from .gateway import CommandBlocked, Gateway
  from .miio import MiioError
  from .store import Store
-@@ -717,10 +717,15 @@ PUBLIC_FILES = {"/login.html", "/login.js", "/manifest.webmanifest", "/sw.js", "
+@@ -726,10 +726,15 @@ PUBLIC_FILES = {"/login.html", "/login.js", "/manifest.webmanifest", "/sw.js", "
  CSP = ("default-src 'self'; img-src 'self' data: https://*.xiaomi.com; style-src 'self' 'unsafe-inline'; "
         "script-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; "
         "frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
@@ -143,7 +143,7 @@ index 541ce44..23399ee 100644
      streams = {"n": 0}
      streams_lock = threading.Lock()
      class Handler(BaseHTTPRequestHandler):
-@@ -737,6 +742,10 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
+@@ -746,6 +751,10 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
                      return fwd
              return self.client_address[0]
  
@@ -154,7 +154,7 @@ index 541ce44..23399ee 100644
          def _secure_cookie(self) -> bool:
              return cookie_secure or (trust_proxy and self.headers.get("X-Forwarded-Proto") == "https")
  
-@@ -763,8 +772,9 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
+@@ -772,8 +781,9 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
              self.send_header("Cache-Control", "no-store")
              self.send_header("X-Content-Type-Options", "nosniff")
              self.send_header("Referrer-Policy", "no-referrer")
@@ -166,7 +166,7 @@ index 541ce44..23399ee 100644
              self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()")
              self.send_header("Cross-Origin-Opener-Policy", "same-origin")
              self.send_header("Cross-Origin-Resource-Policy", "same-origin")
-@@ -792,7 +802,7 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
+@@ -801,7 +811,7 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
          def _host_ok(self) -> bool:
              """Servidor só em localhost e sem proxy: recusa Host de outro nome (DNS rebinding: um site que
              aponta o próprio domínio para 127.0.0.1 e tenta falar com o painel pelo navegador da vítima)."""
@@ -175,7 +175,7 @@ index 541ce44..23399ee 100644
                  return True
              host = (self.headers.get("Host") or "").strip().lower()
              name = host.rsplit(":", 1)[0] if not host.endswith("]") else host
-@@ -814,7 +824,7 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
+@@ -823,7 +833,7 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
  
          # -- autenticação ----------------------------------------------------------------------------
          def _role(self) -> str | None:
@@ -184,7 +184,7 @@ index 541ce44..23399ee 100644
                  return "admin"
              return auth.role_of(auth.token_from_cookie_header(self.headers.get("Cookie")))
  
-@@ -827,9 +837,12 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
+@@ -836,9 +846,12 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
              if self.headers.get("X-H50") != "1":
                  return False
              origin = self.headers.get("Origin")
@@ -200,7 +200,7 @@ index 541ce44..23399ee 100644
  
          def _auth_api(self, method: str, path: str):
              body, err = self._read_json()
-@@ -839,7 +852,10 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
+@@ -848,7 +861,10 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
              ip, secure = self._ip(), self._secure_cookie()
              try:
                  if path == "/api/auth/status" and method == "GET":
@@ -212,7 +212,7 @@ index 541ce44..23399ee 100644
                  if path == "/api/auth/activity" and method == "GET":
                      if self._role() != "admin":
                          return self._send(401 if not self._authed() else 403, {"error": "só o administrador", "login": not self._authed()})
-@@ -873,6 +889,8 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
+@@ -882,6 +898,8 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
  
          # -- roteamento ---------------------------------------------------------------------------------
          def _handle(self, method: str):
@@ -221,7 +221,7 @@ index 541ce44..23399ee 100644
              if not self._host_ok():
                  return self._send(421, {"error": "nome de host não permitido (use localhost ou defina H50_ALLOWED_HOSTS)"})
              url = urlparse(self.path)
-@@ -1006,10 +1024,11 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
+@@ -1015,10 +1033,11 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
  
  
  def make_server(hub, host: str = "127.0.0.1", port: int = 8050, auth=None, trust_proxy: bool = False,

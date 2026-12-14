@@ -1,7 +1,7 @@
-From 8e490de9a2adcfa2dd6d97ef5b48a5c56ea39f58 Mon Sep 17 00:00:00 2001
+From 105d7a8ec49e1e9db0123bfd7b97e57660a99593 Mon Sep 17 00:00:00 2001
 From: Diogo Caseca <diogofcaseca@gmail.com>
 Date: Tue, 24 Nov 2026 15:30:04 -0300
-Subject: [PATCH 6/6] =?UTF-8?q?TEMPOR=C3=81RIO:=20log=20das=20limpezas=20e?=
+Subject: [PATCH 6/7] =?UTF-8?q?TEMPOR=C3=81RIO:=20log=20das=20limpezas=20e?=
  =?UTF-8?q?m=20Diagn=C3=B3stico?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -147,15 +147,15 @@ index 0000000..25127d8
 +    () => H.download("GET", `/api/debug/cleaning-log.json?days=${H.$("#tmp-log-days").value}`));
 +})();
 diff --git a/h50console/web.py b/h50console/web.py
-index 8e80455..634a0a3 100644
+index f10189e..fc2d5e2 100644
 --- a/h50console/web.py
 +++ b/h50console/web.py
 @@ -20,7 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
  from pathlib import Path
  from urllib.parse import parse_qs, quote, urlparse
  
--from . import catalog, dash, decoders, zones
-+from . import catalog, dash, decoders, routine_log, zones
+-from . import catalog, dash, decoders, modes, zones
++from . import catalog, dash, decoders, modes, routine_log, zones
  from .auth import AuthError, is_loopback
  from .gateway import CommandBlocked, Gateway
  from .miio import MiioError
@@ -167,7 +167,7 @@ index 8e80455..634a0a3 100644
              ("GET", r"/api/lab/props", self.lab_props),
              ("POST", r"/api/lab/read", self.lab_read),
              ("GET", r"/api/lab/changes", self.lab_changes),
-@@ -342,6 +343,15 @@ class App:
+@@ -351,6 +352,15 @@ class App:
                          ";".join(names.get(i, str(i)) for i in r["rooms"]), r["source"], r["raw_label"] or ""])
          return Raw(out.getvalue().encode("utf-8-sig"), "text/csv; charset=utf-8", "limpezas.csv")
  

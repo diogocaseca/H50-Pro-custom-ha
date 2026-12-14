@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.12
+
+- **Modos em uso** durante a limpeza: um chip no Início (ex.: "Aspirando e esfregando · Sucção: Intenso · Água: Nível
+  2"), uma linha em Diagnóstico e o sensor **Modos em uso** no Home Assistant, com os detalhes como atributos (rotina,
+  cômodos ou zonas, tipo, sucção, água, passadas, rota). Numa limpeza personalizada, valem os modos da etapa atual da
+  rotina; nas outras limpezas, as configurações gerais do robô. Fora de limpeza, o sensor mostra "Sem limpeza".
+- Em Diagnóstico, a linha **Limpando agora** de uma rotina por cômodos mostra os cômodos da etapa, e não "N zonas".
+- Painel do fork em `5ba5d14`.
+
 ## 0.5.11
 
 - **Temporário:** teste da **partida nativa** de uma limpeza personalizada em Diagnóstico (só administrador). Manda o
