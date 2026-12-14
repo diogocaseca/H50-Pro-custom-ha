@@ -58,6 +58,22 @@ class Mapping(unittest.TestCase):
         self.assertEqual((idle["progress"], idle["charging"], idle["fault"], idle["battery"]), (None, True, "210013", None))
         self.assertNotIn("fan_speed", mb.vacuum_payload({"status": 2, "values": {}}, []))
 
+    def test_modes_sensor(self):
+        modes = {"source": "routine", "routine": "Limp manhã pano fund", "rooms": ["Fundos", "Cozinha"], "zones": None,
+                 "labels": {"mop": "Aspirando e esfregando", "fan": "Intenso", "water": "Nível 2", "times": "Uma vez",
+                            "route": "Padrão"},
+                 "text": "Aspirando e esfregando · Sucção: Intenso · Água: Nível 2"}
+        a = mb.attrs_payload({**STATE, "modes": modes})
+        self.assertEqual(a["modes"], modes["text"])
+        self.assertEqual(a["modes_detail"], {"origem": "etapa da rotina", "rotina": "Limp manhã pano fund",
+                                             "comodos": ["Fundos", "Cozinha"], "zonas": None,
+                                             "tipo": "Aspirando e esfregando", "succao": "Intenso", "agua": "Nível 2",
+                                             "passadas": "Uma vez", "rota": "Padrão"})
+        idle = mb.attrs_payload({"status": 2, "values": {}, "modes": None})
+        self.assertEqual((idle["modes"], idle["modes_detail"]), (None, {}))
+        c = mb.discovery({"id": "r1", "did": "123"})[1]["cmps"]["modes"]
+        self.assertEqual((c["p"], c["name"], c["json_attr_t"]), ("sensor", "Modos em uso", "h50console/r1/attrs"))
+
     def test_drying(self):
         self.assertTrue(mb.drying({"2/18": '{"mode":1,"progress":0}', "2/90": 0}))       # base secando
         self.assertFalse(mb.drying({"2/18": '{"mode":0}', "2/90": 30}))                  # interrompida: 2/90 sobra

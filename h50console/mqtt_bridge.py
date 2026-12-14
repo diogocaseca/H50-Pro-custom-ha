@@ -153,6 +153,17 @@ def vacuum_payload(state: dict, rooms: list[dict]) -> dict:
     return out
 
 
+def modes_detail(modes: dict | None) -> dict:
+    """Atributos do sensor "Modos em uso": de onde vêm os modos, rotina, áreas e cada modo em texto."""
+    if not modes:
+        return {}
+    labels = modes.get("labels") or {}
+    return {"origem": "etapa da rotina" if modes.get("source") == "routine" else "configurações gerais",
+            "rotina": modes.get("routine"), "comodos": modes.get("rooms"), "zonas": modes.get("zones"),
+            "tipo": labels.get("mop"), "succao": labels.get("fan"), "agua": labels.get("water"),
+            "passadas": labels.get("times"), "rota": labels.get("route")}
+
+
 def attrs_payload(state: dict, cleaning: bool = False) -> dict:
     """Valores das demais entidades (sensores, seletores): um JSON só, lido por value_template."""
     v = state.get("values") or {}
@@ -179,6 +190,8 @@ def attrs_payload(state: dict, cleaning: bool = False) -> dict:
         "clean_route": CLEAN_ROUTE.get(v.get("2/74")),
         "clean_times": CLEAN_TIMES.get(v.get("2/8")),
         "consumables": {item: _num(v.get(p)) for item, (p, _) in CONSUMABLES.items()},
+        "modes": (state.get("modes") or {}).get("text"),                     # etapa da rotina ou configurações gerais
+        "modes_detail": modes_detail(state.get("modes")),
     }
 
 
@@ -236,6 +249,9 @@ def discovery(robot: dict, version: str = "", buttons: dict[str, tuple[str, str]
                         "unit_of_meas": "min", "ic": "mdi:timer-sand"},
         "fault": {"p": "sensor", "name": "Falha", "uniq_id": f"{key}_fault", **common, "stat_t": t["attrs"],
                   "val_tpl": attr("fault"), "ic": "mdi:alert-circle-outline"},
+        "modes": {"p": "sensor", "name": "Modos em uso", "uniq_id": f"{key}_modes", **common, "stat_t": t["attrs"],
+                  "val_tpl": "{{ value_json.modes or 'Sem limpeza' }}", "json_attr_t": t["attrs"],
+                  "json_attr_tpl": "{{ value_json.modes_detail | tojson }}", "ic": "mdi:tune-variant"},
         "charging": {"p": "binary_sensor", "name": "Carregando", "uniq_id": f"{key}_charging", **common,
                      "stat_t": t["attrs"], "val_tpl": "{{ 'ON' if value_json.charging else 'OFF' }}",
                      "dev_cla": "battery_charging"},
