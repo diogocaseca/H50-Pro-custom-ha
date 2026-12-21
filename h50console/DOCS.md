@@ -44,15 +44,10 @@ Na aba **Diagnóstico**, a tabela **Comandos enviados** mostra por onde cada com
 e, nos comandos de limpeza, se o robô saiu da base (**Confirmado**). Se ele não sair em 1 minuto, o painel avisa.
 
 **Temporário:** em **Diagnóstico → Log das limpezas**, o administrador baixa um arquivo `.json` (7, 30 ou 90 dias) com
-as limpezas do Histórico e tudo o que o robô informou durante cada uma, com os valores completos. Serve para estudar as
-rotinas com modos diferentes por cômodo (que o painel ainda não roda). Só lê o que o painel já guardou e não manda nada
+as limpezas do Histórico e tudo o que o robô informou durante cada uma, com os valores completos. Serve para conferir as
+rotinas com modos diferentes por cômodo iniciadas pelo painel. Só lê o que o painel já guardou e não manda nada
 ao robô. O arquivo traz nomes de cômodos e rotinas e os comandos enviados, mas nenhuma senha nem dado da conta Xiaomi.
 Sai numa próxima versão.
-
-**Temporário:** em **Diagnóstico → Teste: partida nativa da rotina**, o administrador escolhe uma rotina e o que mandar
-(o id ou a posição dela na lista) e o painel pede ao robô, pela ação 2/42, que inicie a rotina sozinho, como o app
-Xiaomi Home. **O robô sai da base.** Depois o painel acompanha por 1 minuto e diz se ele iniciou a rotina escolhida,
-outra rotina ou nada. Não grava nada no robô. Sai depois do teste.
 
 ## Opções
 
@@ -140,18 +135,16 @@ zona nem o de uma rotina do app Xiaomi Home. Para apagar, use o 🗑 no menu **�
 
 ## Rotinas personalizadas
 
-As rotinas criadas no app Xiaomi Home aparecem no **Início** (▶). O painel ainda não sabe disparar a rotina do jeito
-do app; ele limpa os **cômodos** (ou as **zonas**) da rotina e, antes, ajusta o **Modo de limpeza** para o da rotina
-(só aspirar, aspirar e esfregar...). Por isso:
+As rotinas criadas no app Xiaomi Home aparecem no **Início** (▶) e, no HA, como botões. O ▶ pede ao robô que rode a
+rotina, do mesmo jeito que o app Xiaomi Home: ele usa os modos e as etapas configurados nela (sucção, água, passadas,
+rota, modos diferentes por cômodo), na ordem da rotina. Todas as rotinas podem ser iniciadas pelo painel, inclusive as
+por zonas.
 
-- depois da rotina, o Modo de limpeza fica como a rotina deixou;
-- sucção, água, passadas e caminho são os atuais (a rotina não informa esses ajustes ao robô);
-- **rotina por zonas:** a lista de rotinas não traz as zonas. O painel as aprende quando a rotina roda pelo app Xiaomi
-  Home (inclusive por agendamento do app), com o app H50 Console ligado. Até lá, o ▶ fica desabilitado com o aviso
-  "rode uma vez pelo app Xiaomi Home para o painel aprender as zonas". Se você mudar as zonas no app, o painel pega as
-  novas na próxima vez que a rotina rodar;
-- rotina com modos diferentes por cômodo (ex.: aspira a sala e passa pano na cozinha) não roda pelo painel: o ▶ fica
-  desabilitado e o motivo aparece embaixo do nome. Use o app Xiaomi Home.
+- O robô pode deixar a água e o modo de limpeza da rotina como configuração geral depois dela (pelo app Xiaomi Home
+  acontece o mesmo).
+- Se o robô não sair da base em 1 minuto, o painel avisa.
+- Rotina por zonas: embaixo do nome aparece a quantidade de zonas depois que ela rodar uma vez com o app H50 Console
+  ligado; antes disso, só "zonas".
 
 ## Integração MQTT (robô como dispositivo do HA)
 
@@ -187,7 +180,7 @@ comandos da aba **Diagnóstico**.
 | Escova principal, Escova lateral, Filtro, Mop, Saco de pó | Diagnóstico: vida útil em % |
 | Potência de sucção, Modo de limpeza, Nível de água do mop, Caminho, Tempos de limpeza | Seletores (configuração) |
 | Esvaziar o pó, Lavar o mop, Secar o mop, Parar a lavagem, Parar a secagem, Autolimpeza da base | Botões |
-| Rotina: …, Zona: … | Botões: um por rotina que o painel consegue rodar e um por zona salva. Aparecem, mudam e somem sozinhos (zonas na hora; rotinas criadas no app em até ~5 min) |
+| Rotina: …, Zona: … | Botões: um por rotina do app Xiaomi Home e um por zona salva. Aparecem, mudam e somem sozinhos (zonas na hora; rotinas criadas no app em até ~5 min) |
 
 Se o painel não conseguir falar com o robô, as entidades dele ficam **indisponíveis** (o painel leva até ~1 min para
 perceber, conforme o intervalo de leitura). Se o app parar, todas ficam indisponíveis.

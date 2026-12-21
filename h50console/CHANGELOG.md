@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.0
+
+- **Rotinas personalizadas rodam como no app Xiaomi Home.** O ▶ da rotina (e o botão dela no HA) pede ao robô que rode
+  a rotina sozinho: ele usa os modos e as etapas configurados nela, como água, sucção e modos diferentes por cômodo.
+  Antes o painel imitava a rotina limpando os cômodos ou zonas com as configurações gerais do robô.
+- Todas as rotinas podem ser iniciadas pelo painel e ganham botão no HA, inclusive as com modos diferentes por cômodo e
+  as por zonas que ainda não rodaram pelo app Xiaomi Home.
+- Removido o teste temporário da partida nativa em Diagnóstico (patch 0007). O log temporário das limpezas continua
+  até a confirmação de uma rotina de duas etapas iniciada pelo painel.
+- Painel do fork em `fa66190`.
+
 ## 0.5.12
 
 - **Modos em uso** durante a limpeza: um chip no Início (ex.: "Aspirando e esfregando · Sucção: Intenso · Água: Nível

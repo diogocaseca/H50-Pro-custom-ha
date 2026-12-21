@@ -1,7 +1,7 @@
-From cae4558d3d5ba71ae47917344a58aeeb8add1ce8 Mon Sep 17 00:00:00 2001
+From 9f4b9c1326b521d84c48de5106e5af2b4dcc12c5 Mon Sep 17 00:00:00 2001
 From: Diogo Caseca <diogofcaseca@gmail.com>
 Date: Thu, 22 Oct 2026 22:30:47 -0300
-Subject: [PATCH 1/7] =?UTF-8?q?Front:=20caminhos=20relativos=20para=20roda?=
+Subject: [PATCH 1/6] =?UTF-8?q?Front:=20caminhos=20relativos=20para=20roda?=
  =?UTF-8?q?r=20atr=C3=A1s=20de=20um=20prefixo?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,7 +25,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  7 files changed, 34 insertions(+), 29 deletions(-)
 
 diff --git a/h50console/static/app.js b/h50console/static/app.js
-index 3acb4df..417f65f 100644
+index 97a46cf..2eda2bf 100644
 --- a/h50console/static/app.js
 +++ b/h50console/static/app.js
 @@ -10,11 +10,14 @@

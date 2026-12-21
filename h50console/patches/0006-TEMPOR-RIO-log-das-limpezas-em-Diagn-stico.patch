@@ -1,7 +1,7 @@
-From 105d7a8ec49e1e9db0123bfd7b97e57660a99593 Mon Sep 17 00:00:00 2001
+From 9ff583d254deae1b85f0318fe1e910abbd99a921 Mon Sep 17 00:00:00 2001
 From: Diogo Caseca <diogofcaseca@gmail.com>
 Date: Tue, 24 Nov 2026 15:30:04 -0300
-Subject: [PATCH 6/7] =?UTF-8?q?TEMPOR=C3=81RIO:=20log=20das=20limpezas=20e?=
+Subject: [PATCH 6/6] =?UTF-8?q?TEMPOR=C3=81RIO:=20log=20das=20limpezas=20e?=
  =?UTF-8?q?m=20Diagn=C3=B3stico?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -147,7 +147,7 @@ index 0000000..25127d8
 +    () => H.download("GET", `/api/debug/cleaning-log.json?days=${H.$("#tmp-log-days").value}`));
 +})();
 diff --git a/h50console/web.py b/h50console/web.py
-index f10189e..fc2d5e2 100644
+index fe3ceda..2d527d7 100644
 --- a/h50console/web.py
 +++ b/h50console/web.py
 @@ -20,7 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer

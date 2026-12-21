@@ -1,7 +1,7 @@
-From 16aaf68ca7f53820afa978486db4da4acebc6a38 Mon Sep 17 00:00:00 2001
+From 3c0a88052252ea74665d26836a9e492a78c1a670 Mon Sep 17 00:00:00 2001
 From: Diogo Caseca <diogofcaseca@gmail.com>
 Date: Thu, 22 Oct 2026 22:30:47 -0300
-Subject: [PATCH 2/7] Servidor: redirecionamento relativo para o login
+Subject: [PATCH 2/6] Servidor: redirecionamento relativo para o login
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,10 +16,10 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  2 files changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/h50console/web.py b/h50console/web.py
-index b8d1126..52eec8a 100644
+index 2ab418e..f71a262 100644
 --- a/h50console/web.py
 +++ b/h50console/web.py
-@@ -905,7 +905,9 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
+@@ -896,7 +896,9 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
                  if not self._authed():
                      if path.startswith("/api/"):
                          return self._send(401, {"error": "login necessário", "login": True})
