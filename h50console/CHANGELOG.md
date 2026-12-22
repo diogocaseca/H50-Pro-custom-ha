@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.2
+
+- Com a bateria cheia, o painel não mostra mais "Carregando" ao lado da porcentagem, e o sensor **Carregando** do HA
+  fica desligado. O robô informa "carregando" enquanto está na base, mesmo com a carga completa.
+- Painel do fork em `d634292`.
+
 ## 0.6.1
 
 - **Login da Xiaomi vencido:** o painel agora percebe (a Xiaomi passou a responder com o erro 426, que ele não

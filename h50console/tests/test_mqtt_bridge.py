@@ -54,8 +54,10 @@ class Mapping(unittest.TestCase):
         self.assertEqual(a["consumables"]["main_brush"], 90)
         self.assertEqual((a["drying_progress"], a["drying_left"], a["drying"]), (35, 95, True))
         self.assertIsNone(a["consumables"]["dust_bag"])
-        idle = mb.attrs_payload({"status": 2, "values": {"2/89": -1, "3/2": 1, "2/3": 210013}})
+        idle = mb.attrs_payload({"status": 2, "charging": True, "values": {"2/89": -1, "3/2": 1, "2/3": 210013}})
         self.assertEqual((idle["progress"], idle["charging"], idle["fault"], idle["battery"]), (None, True, "210013", None))
+        full = mb.attrs_payload({"status": 9, "charging": False, "values": {"3/1": 100, "3/2": 1}})
+        self.assertFalse(full["charging"])                               # na base com a carga completa
         self.assertNotIn("fan_speed", mb.vacuum_payload({"status": 2, "values": {}}, []))
 
     def test_modes_sensor(self):

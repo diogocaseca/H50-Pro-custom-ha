@@ -1,4 +1,4 @@
-From 0db37a143a389a30f093a3768e39a3308da00b44 Mon Sep 17 00:00:00 2001
+From 206033aff54bc1bfa2151c65412c239d7e711811 Mon Sep 17 00:00:00 2001
 From: Diogo Caseca <diogofcaseca@gmail.com>
 Date: Thu, 22 Oct 2026 22:30:47 -0300
 Subject: [PATCH 2/6] Servidor: redirecionamento relativo para o login
@@ -16,10 +16,10 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  2 files changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/h50console/web.py b/h50console/web.py
-index 2ab418e..f71a262 100644
+index 10dc737..ca9540c 100644
 --- a/h50console/web.py
 +++ b/h50console/web.py
-@@ -896,7 +896,9 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
+@@ -899,7 +899,9 @@ def make_handler(hub, auth=None, trust_proxy: bool = False, cookie_secure: bool
                  if not self._authed():
                      if path.startswith("/api/"):
                          return self._send(401, {"error": "login necessário", "login": True})

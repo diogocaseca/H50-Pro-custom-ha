@@ -173,7 +173,7 @@ def attrs_payload(state: dict, cleaning: bool = False) -> dict:
     return {
         "status": state.get("status_label"),
         "battery": _num(state.get("battery")),
-        "charging": v.get("3/2") == 1,
+        "charging": bool(state.get("charging")),                                  # 3/2 fica em 1 com a carga completa
         "cleaning": cleaning,
         "progress": progress if progress is None or progress >= 0 else None,      # -1 = sem limpeza
         "area": None if area is None else round(area / 100, 2),                   # 2/6 vem em 0,01 m²
