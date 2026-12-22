@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.1
+
+- **Login da Xiaomi vencido:** o painel agora percebe (a Xiaomi passou a responder com o erro 426, que ele não
+  reconhecia), avisa no alto de todas as telas e oferece o QR code no Início. Antes ele seguia mostrando "Conectado",
+  com um mapa antigo.
+- **Trajeto das limpezas:** se o download falhar no fim da limpeza, o painel tenta de novo até a próxima começar, e na
+  hora em que o login for refeito.
+- A sincronização do histórico de hora em hora volta a rodar: qualquer novidade do robô reiniciava a contagem.
+- Histórico: a fonte "app" agora se chama "painel", para não confundir com o app Xiaomi Home.
+- Início: a porcentagem da bateria, em cima do mapa, agora vem com o nome ("Bateria: 95 %").
+- Painel do fork em `c45842d`.
+
 ## 0.6.0
 
 - **Rotinas personalizadas rodam como no app Xiaomi Home.** O ▶ da rotina (e o botão dela no HA) pede ao robô que rode

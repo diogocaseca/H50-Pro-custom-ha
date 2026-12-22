@@ -281,6 +281,7 @@ A aba **Manutenção** do painel também gera backups criptografados próprios.
 | O app não inicia: porta 8050 em uso | Outro serviço do host usa a 8050 (a rede do host compartilha as portas). Libere a porta |
 | O robô não aparece na busca | Robô e HA em redes/VLANs diferentes, ou broadcast bloqueado. Informe o IP no cadastro e reserve o IP no roteador |
 | "Sem resposta do robô" | O IP mudou? **Robôs → Achar pelo DID**. Confira se o transporte é "Só rede local" e se o robô está ligado |
+| "Login da Xiaomi vencido" | De tempos em tempos a Xiaomi encerra o login. Gere um novo QR code no **Início** e escaneie com o app Xiaomi Home. O robô continua funcionando pela rede local. Refaça antes da próxima limpeza para não perder o trajeto da última |
 | O mapa não aparece | A conta Xiaomi precisa estar conectada (**Robôs**). O mapa vem da nuvem; os comandos não. Se o robô está em outro servidor da Xiaomi, ajuste `cloud_region` |
 | Rotina "só aspirar" saiu com pano (até 0.3.4) | Atualize o app: desde a 0.3.5 o modo da rotina é ajustado antes de limpar |
 | "acesso direto desligado" | Você abriu `http://<ip>:8050`. Use o painel pela barra lateral, ou ligue `direct_access` |

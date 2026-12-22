@@ -1,4 +1,4 @@
-From 23897dbe5797d0ddd194669fc99b8c6c75d941ce Mon Sep 17 00:00:00 2001
+From 61313c381dad06c8428fc739af2e051fd9884d89 Mon Sep 17 00:00:00 2001
 From: Diogo Caseca <diogofcaseca@gmail.com>
 Date: Fri, 23 Oct 2026 00:07:53 -0300
 Subject: [PATCH 5/6] =?UTF-8?q?Perfil=20operador=20e=20perfis=20pelo=20usu?=
@@ -99,10 +99,10 @@ index 1fd1e19..80880a5 100644
          )
  
 diff --git a/h50console/static/app.js b/h50console/static/app.js
-index 4314fa5..bb81d67 100644
+index 67086a6..8df06e7 100644
 --- a/h50console/static/app.js
 +++ b/h50console/static/app.js
-@@ -462,7 +462,9 @@
+@@ -471,7 +471,9 @@
        b.onclick = () => openStation(id);
        return b;
      };
@@ -113,7 +113,7 @@ index 4314fa5..bb81d67 100644
      let content;
      if (tab === "funcao") {
        const act = (label, name, on) => {
-@@ -859,7 +861,14 @@
+@@ -874,7 +876,14 @@
      const auth = await fetch(rel("/api/auth/status")).then((r) => r.json()).catch(() => ({ enabled: false }));
      $("#sec-card").hidden = !auth.enabled;
      document.body.classList.toggle("viewer", auth.role === "viewer");

@@ -1,4 +1,4 @@
-From 9ff583d254deae1b85f0318fe1e910abbd99a921 Mon Sep 17 00:00:00 2001
+From 5f631be08b6c2ae79ce6724c08c117c6256244df Mon Sep 17 00:00:00 2001
 From: Diogo Caseca <diogofcaseca@gmail.com>
 Date: Tue, 24 Nov 2026 15:30:04 -0300
 Subject: [PATCH 6/6] =?UTF-8?q?TEMPOR=C3=81RIO:=20log=20das=20limpezas=20e?=
@@ -112,10 +112,10 @@ index 0000000..19d6880
 +    name = f"h50-log-limpezas-{datetime.now().strftime('%Y%m%d-%H%M')}.json"
 +    return json.dumps(data, ensure_ascii=False, indent=1, default=str).encode("utf-8"), name
 diff --git a/h50console/static/index.html b/h50console/static/index.html
-index 04848e2..99a2f4d 100644
+index 116ecaf..12653ab 100644
 --- a/h50console/static/index.html
 +++ b/h50console/static/index.html
-@@ -226,6 +226,11 @@
+@@ -227,6 +227,11 @@
      <div id="t-faults"></div>
      <h2>Comandos enviados</h2>
      <div id="t-commands"></div>
@@ -127,7 +127,7 @@ index 04848e2..99a2f4d 100644
      <h2>Cômodos e móveis</h2>
      <div id="t-rooms"></div>
      <div id="t-furniture"></div>
-@@ -259,5 +264,6 @@
+@@ -260,5 +265,6 @@
  <script src="lab.js"></script>
  <script src="notify.js"></script>
  <script src="mapedit.js"></script>

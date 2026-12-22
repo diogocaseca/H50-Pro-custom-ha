@@ -1,4 +1,4 @@
-From 9f4b9c1326b521d84c48de5106e5af2b4dcc12c5 Mon Sep 17 00:00:00 2001
+From 4a3b33573cb6ca70c1bd28ddf0c9df927b0a5d73 Mon Sep 17 00:00:00 2001
 From: Diogo Caseca <diogofcaseca@gmail.com>
 Date: Thu, 22 Oct 2026 22:30:47 -0300
 Subject: [PATCH 1/6] =?UTF-8?q?Front:=20caminhos=20relativos=20para=20roda?=
@@ -25,7 +25,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  7 files changed, 34 insertions(+), 29 deletions(-)
 
 diff --git a/h50console/static/app.js b/h50console/static/app.js
-index 97a46cf..2eda2bf 100644
+index 62af949..338118d 100644
 --- a/h50console/static/app.js
 +++ b/h50console/static/app.js
 @@ -10,11 +10,14 @@
@@ -53,14 +53,17 @@ index 97a46cf..2eda2bf 100644
        throw new Error("login necessário");
      }
      if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
-@@ -734,12 +737,12 @@
+@@ -744,7 +747,7 @@
    function connect() {
      for (const s of streams) s.close();
      streams = [];
 -    const acc = new EventSource("/api/stream");              // eventos da conta (nuvem, robôs)
 +    const acc = new EventSource(rel("/api/stream"));              // eventos da conta (nuvem, robôs)
      streams.push(acc);
-     acc.addEventListener("cloud", () => { if (current() === "inicio") renderHomeMap(); else if (current() === "robos") refresh(); });
+     acc.addEventListener("cloud", (e) => {
+       const st = parse(e.data, {});
+@@ -754,7 +757,7 @@
+     });
      acc.addEventListener("robots", async () => { await reloadRobots(); if (current() === "robos") refresh(); });
      if (!robotId) return;
 -    const es = new EventSource(`/api/r/${robotId}/stream`);  // eventos do robô ativo
@@ -68,7 +71,7 @@ index 97a46cf..2eda2bf 100644
      streams.push(es);
      es.addEventListener("state", async (e) => {
        const d = JSON.parse(e.data || "{}");
-@@ -853,7 +856,7 @@
+@@ -868,7 +871,7 @@
      });
  
      // segurança: senha e sessões
@@ -77,7 +80,7 @@ index 97a46cf..2eda2bf 100644
      $("#sec-card").hidden = !auth.enabled;
      document.body.classList.toggle("viewer", auth.role === "viewer");
      if (auth.role === "viewer") $("#sec-note").textContent = "Você entrou com o perfil somente leitura.";
-@@ -880,7 +883,7 @@
+@@ -895,7 +898,7 @@
          confirm: async () => { await api("POST", "/api/auth/password", { current: cur.value, new: nw.value }); toast("Senha alterada"); },
        });
      };
@@ -86,7 +89,7 @@ index 97a46cf..2eda2bf 100644
      $("#sec-all").onclick = () => confirmAction("Sair de todos os aparelhos? Este também continua conectado.",
        () => run("Sair de todos", () => api("POST", "/api/auth/revoke", {})));
  
-@@ -907,13 +910,13 @@
+@@ -923,13 +926,13 @@
      if (sheets[qs.get("sheet")]) await sheets[qs.get("sheet")]();
      if (!qs.has("static")) {
        connect();
@@ -103,7 +106,7 @@ index 97a46cf..2eda2bf 100644
    };
    window.addEventListener("load", init);      // depois de todos os scripts terem registrado suas telas
 diff --git a/h50console/static/index.html b/h50console/static/index.html
-index d501979..04848e2 100644
+index 406c255..116ecaf 100644
 --- a/h50console/static/index.html
 +++ b/h50console/static/index.html
 @@ -5,9 +5,9 @@

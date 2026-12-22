@@ -8,4 +8,4 @@ args:
   # patches de patches/ são aplicados.
   # Ao mudar, os patches precisam aplicar sem conflito: use tools/update-upstream.sh <commit>, que testa, regera
   # patches/ e atualiza este valor. Depois suba `version` no config.yaml e registre no CHANGELOG.md.
-  H50_COMMIT: fa66190fe583bf90e296d745cc8b989fc97454e1
+  H50_COMMIT: c45842dddb95809a46faba520268b9d75abe7456

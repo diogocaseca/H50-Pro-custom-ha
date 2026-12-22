@@ -1,4 +1,4 @@
-From de5e8c3487d91a984c4d3da13b3fd81c4c7626dd Mon Sep 17 00:00:00 2001
+From c1c26bb82602ea4aec3fb8eb961cf334fcb2d1d7 Mon Sep 17 00:00:00 2001
 From: Diogo Caseca <diogofcaseca@gmail.com>
 Date: Thu, 22 Oct 2026 23:39:06 -0300
 Subject: [PATCH 4/6] API local por token (H50_API_TOKEN)
