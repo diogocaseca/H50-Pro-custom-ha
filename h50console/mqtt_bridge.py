@@ -164,7 +164,12 @@ def modes_detail(modes: dict | None) -> dict:
             "passadas": labels.get("times"), "rota": labels.get("route")}
 
 
-def attrs_payload(state: dict, cleaning: bool = False) -> dict:
+def login_expired(cloud_state, previous: bool = False) -> bool:
+    """Login da conta Xiaomi vencido? Com um QR em andamento ou que falhou, vale o que já se sabia: ninguém entrou."""
+    return previous if cloud_state in ("waiting", "error") else cloud_state == "expired"
+
+
+def attrs_payload(state: dict, cleaning: bool = False, cloud_expired: bool = False) -> dict:
     """Valores das demais entidades (sensores, seletores): um JSON só, lido por value_template."""
     v = state.get("values") or {}
     progress = _num(v.get("2/89"))
@@ -175,6 +180,7 @@ def attrs_payload(state: dict, cleaning: bool = False) -> dict:
         "battery": _num(state.get("battery")),
         "charging": bool(state.get("charging")),                                  # 3/2 fica em 1 com a carga completa
         "cleaning": cleaning,
+        "cloud_expired": cloud_expired,
         "progress": progress if progress is None or progress >= 0 else None,      # -1 = sem limpeza
         "area": None if area is None else round(area / 100, 2),                   # 2/6 vem em 0,01 m²
         "duration": _num(v.get("2/7")),
@@ -271,6 +277,10 @@ def discovery(robot: dict, version: str = "", buttons: dict[str, tuple[str, str]
         "online": {"p": "binary_sensor", "name": "Conectado pela rede local", "uniq_id": f"{key}_online",
                    "avty_t": BRIDGE_STATUS, "stat_t": t["availability"], "pl_on": "online", "pl_off": "offline",
                    "dev_cla": "connectivity", "ent_cat": "diagnostic"},
+        # a conta é do painel, não do robô: também só depende da ponte
+        "cloud_expired": {"p": "binary_sensor", "name": "Login da Xiaomi vencido", "uniq_id": f"{key}_cloud_expired",
+                          "avty_t": BRIDGE_STATUS, "stat_t": t["attrs"], "dev_cla": "problem", "ent_cat": "diagnostic",
+                          "val_tpl": "{{ 'ON' if value_json.cloud_expired else 'OFF' }}"},
     }
     for item, (_, name) in CONSUMABLES.items():
         cmps[f"consumable_{item}"] = {
@@ -468,6 +478,7 @@ class Bridge:
         self._buttons: dict[str, list[str]] | None = None   # botões de rotinas/zonas já anunciados (ver _published_buttons)
         self.status: dict[str, object] = {}        # último 2/2 de cada robô (para "start" virar "resume")
         self.cleaning: dict[str, bool] = {}        # "Limpeza em andamento" de cada robô
+        self.cloud_expired = False                 # login da conta Xiaomi vencido (a conta é uma só para todos os robôs)
         self.dirty: set[str] = set()
         self.sent: dict[str, str] = {}             # tópico -> último payload (só publica o que mudou)
         self.lock = threading.RLock()
@@ -584,6 +595,17 @@ class Bridge:
             log.debug("cômodos de %s indisponíveis: %s", rid, ex)
             self.rooms.setdefault(rid, [])
 
+    def _load_cloud(self) -> None:
+        try:
+            state = self.api.call("GET", "/api/cloud/status").get("state")
+        except (ApiError, OSError, AttributeError) as ex:
+            log.debug("estado da conta Xiaomi indisponível: %s", ex)
+            return
+        expired = login_expired(state, self.cloud_expired)
+        if expired != self.cloud_expired:
+            log.info("login da conta Xiaomi: %s", "vencido" if expired else "refeito")
+        self.cloud_expired = expired
+
     def refresh(self, rid: str) -> None:
         try:
             state = self.api.call("GET", f"/api/r/{rid}/state")
@@ -600,7 +622,7 @@ class Bridge:
         self.cleaning[rid] = cleaning
         t = topics(rid)
         self._pub(t["vacuum"], vacuum_payload(state, self.rooms.get(rid, [])))
-        self._pub(t["attrs"], attrs_payload(state, cleaning))
+        self._pub(t["attrs"], attrs_payload(state, cleaning, self.cloud_expired))
         self._pub(t["availability"], "online" if online else "offline")
 
     def handle(self, topic: str, payload: str) -> None:
@@ -655,6 +677,8 @@ class Bridge:
                     if rid is None:
                         if event == "robots":
                             self._want_resync = True
+                        elif event == "cloud":             # login vencido ou refeito
+                            self._last_refresh = float("-inf")
                     elif event in ("state", "online", "offline", "command", "cleaning", "fault"):
                         with self.lock:
                             self.dirty.add(rid)
@@ -679,6 +703,7 @@ class Bridge:
             self.sync_robots()
         if now - self._last_refresh > self.REFRESH_EVERY:
             self._last_refresh = now
+            self._load_cloud()
             with self.lock:
                 self.dirty.update(self.robots)
         with self.lock:

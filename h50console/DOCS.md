@@ -176,6 +176,7 @@ comandos da aba **Diagnóstico**.
 | Modos em uso | Sensor com os modos da limpeza em andamento (ex.: "Aspirando · Sucção: Intenso"); "Sem limpeza" fora dela. Numa limpeza personalizada, são os modos da **etapa atual** da rotina; nas outras, as configurações gerais do robô. Atributos: `origem`, `rotina`, `comodos`, `zonas`, `tipo`, `succao`, `agua`, `passadas`, `rota` |
 | Limpeza em andamento | Sensor binário: **ligado** do início ao fim da limpeza, inclusive pausas e idas à base no meio dela (lavar o mop, recarregar para continuar); **desliga** quando o robô chega à base no fim (enquanto ele volta, continua ligado), ou ao parar |
 | Secagem em andamento | Sensor binário: **ligado** enquanto a base seca os mops; **desliga** quando a secagem termina, é parada ou é interrompida por uma limpeza |
+| Login da Xiaomi vencido | Diagnóstico: **ligado** quando a Xiaomi encerrou o login do painel (mapa, trajeto e histórico da nuvem param); **desliga** quando você entra de novo com o QR code. O painel só percebe ao usar a nuvem, o que pode levar até ~1 h |
 | Conectado pela rede local | Diagnóstico: se o painel está conseguindo falar com o robô |
 | Escova principal, Escova lateral, Filtro, Mop, Saco de pó | Diagnóstico: vida útil em % |
 | Potência de sucção, Modo de limpeza, Nível de água do mop, Caminho, Tempos de limpeza | Seletores (configuração) |
@@ -244,6 +245,19 @@ actions:
   - action: notify.notify
     data:
       message: O robô terminou a limpeza.
+```
+
+Avisar quando for preciso entrar de novo na conta Xiaomi:
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.robo_da_sala_login_da_xiaomi_vencido
+    to: "on"
+actions:
+  - action: notify.notify
+    data:
+      message: O login da Xiaomi venceu. Gere um novo QR code no Início do H50 Console.
 ```
 
 Os nomes das entidades dependem do nome do robô no painel; confira em **Configurações → Entidades**.

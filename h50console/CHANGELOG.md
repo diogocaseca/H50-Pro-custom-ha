@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.3
+
+- Novo sensor **Login da Xiaomi vencido** no Home Assistant: liga quando a Xiaomi encerra o login do painel e desliga
+  quando você entra de novo com o QR code. O DOCS traz uma automação pronta para avisar no celular.
+
 ## 0.6.2
 
 - Com a bateria cheia, o painel não mostra mais "Carregando" ao lado da porcentagem, e o sensor **Carregando** do HA

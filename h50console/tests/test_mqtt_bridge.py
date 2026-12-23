@@ -228,6 +228,48 @@ class Commands(unittest.TestCase):
                 self.calls("send", bad)
 
 
+class LoginExpired(unittest.TestCase):
+    """Sensor "Login da Xiaomi vencido"."""
+
+    def test_rule(self):
+        for state, prev, want in (("ok", True, False), ("expired", False, True), ("none", True, False),
+                                  ("waiting", True, True), ("error", True, True), ("waiting", False, False)):
+            self.assertEqual(mb.login_expired(state, prev), want, (state, prev))
+
+    def test_follows_the_account(self):
+        api, sent = FakeApi(), []
+        b = mb.Bridge(api, lambda t, p, r: sent.append((t, p)))
+        self.addCleanup(b.stop.set)
+        attrs = mb.topics(ROBOT["id"])["attrs"]
+
+        def value():
+            b._last_refresh = float("-inf")                 # o que o evento "cloud" do painel faz
+            b.tick()
+            return json.loads([p for t, p in sent if t == attrs][-1])["cloud_expired"]
+        got = []
+        for state in ("ok", "expired", "waiting", "error", None, "ok"):       # None: painel não respondeu
+            api.cloud = state
+            got.append(value())
+        self.assertEqual(got, [False, True, True, True, True, False])
+
+    def test_cloud_event_asks_for_a_refresh(self):
+        import threading
+        stop, api = threading.Event(), FakeApi()
+
+        def events(path, _):
+            stop.set()
+            return iter([("cloud", {"state": "expired"})])
+        api.events = events
+        b = mb.Bridge(api, lambda *a: None)
+        b._last_refresh = 123.0
+        b._stream_loop("/api/stream", None, stop)
+        self.assertEqual(b._last_refresh, float("-inf"))
+
+    def test_available_even_with_the_robot_offline(self):
+        c = mb.discovery(ROBOT)[1]["cmps"]["cloud_expired"]
+        self.assertEqual((c["avty_t"], c["dev_cla"], c["name"]), (mb.BRIDGE_STATUS, "problem", "Login da Xiaomi vencido"))
+
+
 class FakeApi:
     def __init__(self):
         self.robots = [dict(ROBOT)]
@@ -235,6 +277,7 @@ class FakeApi:
         self.state = json.loads(json.dumps(STATE))
         self.calls = []
         self.fail = None
+        self.cloud = "ok"
 
     def call(self, method, path, body=None):
         self.calls.append((method, path, body))
@@ -244,6 +287,10 @@ class FakeApi:
             return {"ok": True}
         if path == "/api/robots":
             return self.robots
+        if path == "/api/cloud/status":
+            if self.cloud is None:
+                raise mb.ApiError(503, "módulo de nuvem desligado")
+            return {"state": self.cloud}
         if path.endswith("/rooms"):
             return ROOMS
         if path.endswith("/custom"):
