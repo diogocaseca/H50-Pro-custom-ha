@@ -1,4 +1,4 @@
-From 426181295cd8ae90a293477303e74718ff10e45b Mon Sep 17 00:00:00 2001
+From 26d5481fed5253034c582c10b9f4f62af8629cda Mon Sep 17 00:00:00 2001
 From: Diogo Caseca <diogofcaseca@gmail.com>
 Date: Thu, 22 Oct 2026 22:32:53 -0300
 Subject: [PATCH 3/6] Modo Ingress do Home Assistant (opt-in: H50_INGRESS=true)
@@ -102,10 +102,10 @@ index e441fa4..33839f9 100644
          )
  
 diff --git a/h50console/static/app.js b/h50console/static/app.js
-index d9f3a14..8e5bc89 100644
+index 12e9a3b..1a84c1a 100644
 --- a/h50console/static/app.js
 +++ b/h50console/static/app.js
-@@ -898,6 +898,7 @@
+@@ -899,6 +899,7 @@
          confirm: async () => { await api("POST", "/api/auth/password", { current: cur.value, new: nw.value }); toast("Senha alterada"); },
        });
      };

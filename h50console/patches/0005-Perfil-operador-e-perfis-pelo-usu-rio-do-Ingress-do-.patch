@@ -1,4 +1,4 @@
-From 81eccfdfd2ab043c985ba6127919123c5af1b5ed Mon Sep 17 00:00:00 2001
+From 4b41dd3f3d62b88523a7d9b5f35918a459fb5f09 Mon Sep 17 00:00:00 2001
 From: Diogo Caseca <diogofcaseca@gmail.com>
 Date: Fri, 23 Oct 2026 00:07:53 -0300
 Subject: [PATCH 5/6] =?UTF-8?q?Perfil=20operador=20e=20perfis=20pelo=20usu?=
@@ -99,10 +99,10 @@ index 1fd1e19..80880a5 100644
          )
  
 diff --git a/h50console/static/app.js b/h50console/static/app.js
-index 8e5bc89..db95f41 100644
+index 1a84c1a..11f1df3 100644
 --- a/h50console/static/app.js
 +++ b/h50console/static/app.js
-@@ -471,7 +471,9 @@
+@@ -472,7 +472,9 @@
        b.onclick = () => openStation(id);
        return b;
      };
@@ -113,7 +113,7 @@ index 8e5bc89..db95f41 100644
      let content;
      if (tab === "funcao") {
        const act = (label, name, on) => {
-@@ -874,7 +876,14 @@
+@@ -875,7 +877,14 @@
      const auth = await fetch(rel("/api/auth/status")).then((r) => r.json()).catch(() => ({ enabled: false }));
      $("#sec-card").hidden = !auth.enabled;
      document.body.classList.toggle("viewer", auth.role === "viewer");
@@ -130,10 +130,10 @@ index 8e5bc89..db95f41 100644
      viewerCard.hidden = !(auth.enabled && auth.role === "admin");
      const viewerShow = (on) => { $("#viewer-state").textContent = on ? "Ligado" : "Desligado"; $("#viewer-off").hidden = !on; };
 diff --git a/h50console/static/style.css b/h50console/static/style.css
-index 92675d8..627411c 100644
+index 9a3a756..0d17e88 100644
 --- a/h50console/static/style.css
 +++ b/h50console/static/style.css
-@@ -204,6 +204,12 @@ body.viewer #tabs a[href="#laboratorio"], body.viewer .home-side, body.viewer #h
+@@ -206,6 +206,12 @@ body.viewer #tabs a[href="#laboratorio"], body.viewer .home-side, body.viewer #h
  body.viewer #t-settings, body.viewer #notify-card, body.viewer #viewer-card, body.viewer #sec-pw, body.viewer #sec-all,
  body.viewer #map-edit, body.viewer #zone-tools, body.viewer #onboarding, body.viewer #qr-start, body.viewer #cloud-connect .bar { display: none; }
  body.viewer .home { grid-template-columns: 1fr; }

@@ -1,4 +1,4 @@
-From 09d4d78e638a2d7057fa2b7a978b15d4f78511da Mon Sep 17 00:00:00 2001
+From 5d7b16e4f96d7efc137883b6ad08b8bf1e15ba57 Mon Sep 17 00:00:00 2001
 From: Diogo Caseca <diogofcaseca@gmail.com>
 Date: Thu, 22 Oct 2026 22:30:47 -0300
 Subject: [PATCH 1/6] =?UTF-8?q?Front:=20caminhos=20relativos=20para=20roda?=
@@ -25,7 +25,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  7 files changed, 34 insertions(+), 29 deletions(-)
 
 diff --git a/h50console/static/app.js b/h50console/static/app.js
-index bd81bf0..d9f3a14 100644
+index 1b99d97..12e9a3b 100644
 --- a/h50console/static/app.js
 +++ b/h50console/static/app.js
 @@ -10,11 +10,14 @@
@@ -53,7 +53,7 @@ index bd81bf0..d9f3a14 100644
        throw new Error("login necessário");
      }
      if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
-@@ -744,7 +747,7 @@
+@@ -745,7 +748,7 @@
    function connect() {
      for (const s of streams) s.close();
      streams = [];
@@ -62,7 +62,7 @@ index bd81bf0..d9f3a14 100644
      streams.push(acc);
      acc.addEventListener("cloud", (e) => {
        const st = parse(e.data, {});
-@@ -754,7 +757,7 @@
+@@ -755,7 +758,7 @@
      });
      acc.addEventListener("robots", async () => { await reloadRobots(); if (current() === "robos") refresh(); });
      if (!robotId) return;
@@ -71,7 +71,7 @@ index bd81bf0..d9f3a14 100644
      streams.push(es);
      es.addEventListener("state", async (e) => {
        const d = JSON.parse(e.data || "{}");
-@@ -868,7 +871,7 @@
+@@ -869,7 +872,7 @@
      });
  
      // segurança: senha e sessões
@@ -80,7 +80,7 @@ index bd81bf0..d9f3a14 100644
      $("#sec-card").hidden = !auth.enabled;
      document.body.classList.toggle("viewer", auth.role === "viewer");
      if (auth.role === "viewer") $("#sec-note").textContent = "Você entrou com o perfil somente leitura.";
-@@ -895,7 +898,7 @@
+@@ -896,7 +899,7 @@
          confirm: async () => { await api("POST", "/api/auth/password", { current: cur.value, new: nw.value }); toast("Senha alterada"); },
        });
      };
@@ -89,7 +89,7 @@ index bd81bf0..d9f3a14 100644
      $("#sec-all").onclick = () => confirmAction("Sair de todos os aparelhos? Este também continua conectado.",
        () => run("Sair de todos", () => api("POST", "/api/auth/revoke", {})));
  
-@@ -923,13 +926,13 @@
+@@ -924,13 +927,13 @@
      if (sheets[qs.get("sheet")]) await sheets[qs.get("sheet")]();
      if (!qs.has("static")) {
        connect();

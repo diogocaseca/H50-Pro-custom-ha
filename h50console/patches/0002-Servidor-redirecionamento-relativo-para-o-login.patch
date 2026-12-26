@@ -1,4 +1,4 @@
-From 206033aff54bc1bfa2151c65412c239d7e711811 Mon Sep 17 00:00:00 2001
+From 4b56b9a51a0ad997dcffcce74a24d85ee79a69dc Mon Sep 17 00:00:00 2001
 From: Diogo Caseca <diogofcaseca@gmail.com>
 Date: Thu, 22 Oct 2026 22:30:47 -0300
 Subject: [PATCH 2/6] Servidor: redirecionamento relativo para o login

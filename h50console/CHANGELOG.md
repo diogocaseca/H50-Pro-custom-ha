@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.4
+
+- Início: a seta dos botões de limpeza personalizada fica no centro do botão em qualquer computador ou celular.
+- Painel do fork em `24b752f`.
+
 ## 0.6.3
 
 - Novo sensor **Login da Xiaomi vencido** no Home Assistant: liga quando a Xiaomi encerra o login do painel e desliga
